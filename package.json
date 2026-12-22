@@ -1,0 +1,16 @@
+{
+  "name": "grace-office",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Grace Office — Standalone Office Suite (Docs, Sheets, Slides, Emergency Notes) with Hardcoded Dataset & Safe Tool-Calling AI",
+  "scripts": {
+    "dev": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "preview": "npm --prefix client run preview",
+    "install:all": "npm --prefix client install && npm --prefix server install",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "start": "npm --prefix server start",
+    "test:api": "node server/tests/verify.js"
+  }
+}

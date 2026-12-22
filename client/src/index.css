@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+  }
+}
+
+/* TipTap rich-text document styling */
+.ProseMirror {
+  outline: none;
+  min-height: 520px;
+  line-height: 1.65;
+}
+.ProseMirror h1 {
+  font-size: 1.9rem;
+  font-weight: 700;
+  margin-top: 0.2rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.25;
+}
+.ProseMirror h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+.ProseMirror h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-top: 1rem;
+  margin-bottom: 0.4rem;
+}
+.ProseMirror p {
+  margin-bottom: 0.65rem;
+}
+.ProseMirror ul {
+  list-style-type: disc;
+  padding-left: 1.4rem;
+  margin-bottom: 0.75rem;
+}
+.ProseMirror ol {
+  list-style-type: decimal;
+  padding-left: 1.4rem;
+  margin-bottom: 0.75rem;
+}
+.ProseMirror li {
+  margin-bottom: 0.25rem;
+}
+.ProseMirror blockquote {
+  border-left: 3px solid #3f67f8;
+  padding-left: 1rem;
+  color: #475569;
+  font-style: italic;
+  margin: 0.75rem 0;
+}
+.dark .ProseMirror blockquote {
+  color: #cbd5e1;
+}
+.ProseMirror table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1rem 0;
+  font-size: 0.9rem;
+}
+.ProseMirror th,
+.ProseMirror td {
+  border: 1px solid #cbd5e1;
+  padding: 0.5rem 0.65rem;
+  text-align: left;
+  vertical-align: top;
+}
+.dark .ProseMirror th,
+.dark .ProseMirror td {
+  border-color: #334155;
+}
+.ProseMirror th {
+  background-color: #f1f5f9;
+  font-weight: 600;
+}
+.dark .ProseMirror th {
+  background-color: #1e293b;
+}
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: #94a3b8;
+  pointer-events: none;
+  height: 0;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+    color: black !important;
+  }
+}
+
+/* Custom visible, easy-to-grab scrollbars across all modules */
+* {
+  scrollbar-width: auto;
+  scrollbar-color: rgba(100, 116, 139, 0.55) transparent;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(148, 163, 184, 0.08);
+  border-radius: 999px;
+}
+::-webk
