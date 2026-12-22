@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { apiRequest, getStoredUser, getStoredToken, clearSession } from './api.js';
 import { dataSetToHtml, dataSetToSheet, dataSetToSlides, humanizeKey } from './formatters.js';
-import { exportDocx, exportXlsx, exportPptx } from './exporters.js';
+import { exportDocx, exportXlsx, exportPptx, exportPdf } from './exporters.js';
 import { DOC_TEMPLATES, SHEET_TEMPLATES, SLIDE_TEMPLATES, NOTE_TEMPLATES } from './templates.js';
 import {
   DEFAULT_MODULE_APPEARANCE,
@@ -22,6 +22,7 @@ import EmergencyNotes from './components/EmergencyNotes.jsx';
 import EmergencyQuickModal from './components/EmergencyQuickModal.jsx';
 import VersionHistoryModal from './components/VersionHistoryModal.jsx';
 import DataExplorerModal from './components/DataExplorerModal.jsx';
+import PrintModal from './components/PrintModal.jsx';
 
 const EMERGENCY_CACHE_KEY = 'grace_office_emergency_offline_bundle';
 
@@ -62,6 +63,7 @@ export default function App() {
   const [emergencyModalOpen, setEmergencyModalOpen] = useState(false);
   const [versionsOpen, setVersionsOpen] = useState(false);
   const [dataExplorerOpen, setDataExplorerOpen] = useState(false);
+  const [printOpen, setPrintOpen] = useState(false);
   const [toast, setToast] = useState('');
 
   const [darkMode, setDarkMode] = useState(() => localStorage.getItem('grace_office_dark') === 'true');
@@ -310,11 +312,48 @@ export default function App() {
         await exportPptx(draftTitle, draftContent);
         showToast('Exported PowerPoint (.pptx) file.');
       } else {
-        window.print();
+        setPrintOpen(true);
       }
     } catch (err) {
       showToast(`Export error: ${err.message}`);
     }
+  }
+
+  function handleDownloadPdf(opts) {
+    if (!activeFile) return;
+    try {
+      exportPdf(
+        draftTitle,
+        activeModule,
+        draftContent,
+        { ...opts, accentColor: appearance?.[activeModule]?.accentColor || '#2563eb' },
+        emergencyBundle?.contacts || [],
+      );
+      showToast(`Downloaded ${opts.paperSize.toUpperCase()} PDF (${opts.colorMode === 'bw' ? 'Black & White' : 'Color'}).`);
+    } catch (err) {
+      showToast(`PDF error: ${err.message}`);
+    }
+  }
+
+  function handlePrintNow(opts) {
+    // Apply chosen print mode (default 'bw' -> white page + pure black text in both light & dark mode)
+    document.documentElement.setAttribute('data-print-mode', opts.colorMode || 'bw');
+
+    // Inject dynamic @page size/orientation rule (default A4 portrait)
+    let styleEl = document.getElementById('grace-dynamic-print-page');
+    if (!styleEl) {
+      styleEl = document.createElement('style');
+      styleEl.id = 'grace-dynamic-print-page';
+      document.head.appendChild(styleEl);
+    }
+    const sizeCss = opts.paperSize === 'letter' ? 'letter' : opts.paperSize === 'legal' ? 'legal' : 'A4';
+    const orientCss = opts.orientation === 'landscape' ? 'landscape' : 'portrait';
+    styleEl.textContent = `@media print { @page { size: ${sizeCss} ${orientCss}; margin: 12mm; } }`;
+
+    // Small tick so attributes apply cleanly before browser print snapshot
+    setTimeout(() => {
+      window.print();
+    }, 60);
   }
 
   async function handleInsertIntoDoc(dataSet) {
@@ -469,6 +508,7 @@ export default function App() {
         onToggleSidebar={() => setSidebarOpen((v) => !v)}
         onSave={() => handleSave()}
         onExport={handleExport}
+        onOpenPrint={() => setPrintOpen(true)}
         onOpenVersions={() => setVersionsOpen(true)}
         onOpenDataExplorer={() => setDataExplorerOpen(true)}
         onOpenEmergencyModal={() => setEmergencyModalOpen(true)}
@@ -620,6 +660,15 @@ export default function App() {
         open={dataExplorerOpen}
         onClose={() => setDataExplorerOpen(false)}
         userRole={user.role}
+      />
+
+      <PrintModal
+        open={printOpen}
+        onClose={() => setPrintOpen(false)}
+        activeModule={activeModule}
+        fileTitle={draftTitle}
+        onDownloadPdf={handleDownloadPdf}
+        onPrint={handlePrintNow}
       />
 
       {toast && (

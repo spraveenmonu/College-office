@@ -47,6 +47,7 @@ export default function TopBar({
   onToggleSidebar,
   onSave,
   onExport,
+  onOpenPrint,
   onOpenVersions,
   onOpenDataExplorer,
   onOpenEmergencyModal,
@@ -148,13 +149,24 @@ export default function TopBar({
         </button>
 
         <button
-          onClick={onExport}
+          onClick={onOpenPrint}
           className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold transition"
-          title={`Export as ${exportLabel}`}
+          title="Print or Download A4 PDF (Black & White default)"
         >
-          {activeModule === 'emergency' ? <Printer className="w-3.5 h-3.5" /> : <Download className="w-3.5 h-3.5" />}
-          <span className="hidden sm:inline">Export {exportLabel}</span>
+          <Printer className="w-3.5 h-3.5" />
+          <span className="hidden sm:inline">Print / PDF</span>
         </button>
+
+        {activeModule !== 'emergency' && (
+          <button
+            onClick={onExport}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold transition"
+            title={`Export as ${exportLabel}`}
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span className="hidden md:inline">{exportLabel}</span>
+          </button>
+        )}
 
         <button
           onClick={onOpenDataExplorer}
