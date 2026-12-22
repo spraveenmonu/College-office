@@ -440,4 +440,13 @@ export default function SlidesEditor({ content, canEdit, onChange, styleConfig, 
                   className="bg-transparent focus:outline-none w-1/2"
                 />
                 <span>
-                  {safeIdx + 1} / {slides.le
+                  {safeIdx + 1} / {slides.length}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -411,3 +411,8 @@ export default function EmergencyNotes({
               </div>
             )}
           </div>
+        </div>
+      </div>
+    </div>
+  );
+}

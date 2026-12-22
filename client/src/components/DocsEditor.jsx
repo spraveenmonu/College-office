@@ -339,4 +339,9 @@ export default function DocsEditor({ fileId, fileTitle, content, canEdit, onChan
             borderTopColor: accentColor,
           }}
         >
-          <E
+          <EditorContent editor={editor} />
+        </div>
+      </div>
+    </div>
+  );
+}

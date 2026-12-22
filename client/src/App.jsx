@@ -626,4 +626,7 @@ export default function App() {
         <div className="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-lg">
           {toast}
         </div>
-     
+      )}
+    </div>
+  );
+}

@@ -209,9 +209,9 @@ export default function SheetsEditor({ content, canEdit, onChange, styleConfig, 
       </div>
 
       {/* Spreadsheet Grid */}
-      <div className="flex-1 min-h-0 min-w-0 overflow-auto overscroll-contain p-4 pb-20">
+      <div className="flex-1 min-h-0 min-w-0 overflow-y-auto overflow-x-hidden overscroll-contain p-4 pb-12">
         <div
-          className="inline-block min-w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg shadow-sm"
+          className="w-full overflow-x-auto bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg shadow-sm"
           style={{
             fontFamily,
             backgroundColor: useCustomBg ? styleConfig.bgColor : undefined,
@@ -219,7 +219,7 @@ export default function SheetsEditor({ content, canEdit, onChange, styleConfig, 
             borderTopColor: accentColor,
           }}
         >
-          <table className="w-full border-collapse" style={{ fontSize: fontSize || '12px' }}>
+          <table className="min-w-full w-max border-collapse" style={{ fontSize: fontSize || '12px' }}>
             <thead className="sticky top-0 z-10">
               {/* Excel column letters */}
               <tr className="bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
@@ -340,4 +340,9 @@ export default function SheetsEditor({ content, canEdit, onChange, styleConfig, 
           </table>
         </div>
         <div className="mt-2.5 text-xs text-slate-400">
-          Double-click any cell or use the formula bar above to edit. Changes auto-calculate live and export cleanly to <strong className="text-slate-600 dark:
+          Double-click any cell or use the formula bar above to edit. Changes auto-calculate live and export cleanly to <strong className="text-slate-600 dark:text-slate-300">.xlsx</strong>.
+        </div>
+      </div>
+    </div>
+  );
+}
